@@ -4,6 +4,7 @@ import React,
 {
   useEffect,
   useState,
+  useCallback,
 } from "react";
 
 import Webcam from
@@ -430,8 +431,6 @@ function Interview({
 
   };
 
-  /* FINAL QUESTIONS */
-
   let finalQuestions = [];
 
   if(category === "hr"){
@@ -468,8 +467,6 @@ function Interview({
 
   }
 
-  /* RANDOM QUESTIONS */
-
   const [questions] =
   useState(() => {
 
@@ -479,8 +476,6 @@ function Interview({
     );
 
   });
-
-  /* STATES */
 
   const [currentQuestion,
   setCurrentQuestion] =
@@ -504,7 +499,8 @@ function Interview({
 
   /* NEXT QUESTION */
 
-  const nextQuestion = () => {
+  const nextQuestion =
+  useCallback(() => {
 
     const keywords =
 
@@ -532,8 +528,6 @@ function Interview({
 
     const questionScore =
     matched * 5;
-
-    /* SAVE ANSWERS */
 
     const updatedAnswers = [
 
@@ -573,8 +567,6 @@ function Interview({
 
     setAnswer("");
 
-    /* NEXT QUESTION */
-
     if(
 
       currentQuestion <
@@ -608,8 +600,6 @@ function Interview({
         "score",
         updatedScore
       );
-
-      /* USER HISTORY */
 
       const userEmail =
 
@@ -661,7 +651,19 @@ function Interview({
 
     }
 
-  };
+  }, [
+
+    answer,
+
+    answers,
+
+    currentQuestion,
+
+    questions,
+
+    score,
+
+  ]);
 
   /* TIMER */
 
@@ -693,7 +695,7 @@ function Interview({
 
     return () => clearInterval(timer);
 
-  }, [currentQuestion]);
+  }, [currentQuestion, nextQuestion]);
 
   /* SPEECH RECOGNITION */
 
@@ -759,8 +761,6 @@ function Interview({
 
       <div className="interview-container">
 
-        {/* LEFT SECTION */}
-
         <div className="question-section">
 
           <div className="question-top">
@@ -789,8 +789,6 @@ function Interview({
             </div>
 
           </div>
-
-          {/* PROGRESS BAR */}
 
           <div className="progress-container">
 
@@ -886,8 +884,6 @@ function Interview({
           </button>
 
         </div>
-
-        {/* RIGHT SECTION */}
 
         <div className="video-section">
 
