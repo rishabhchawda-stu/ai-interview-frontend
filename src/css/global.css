@@ -1,0 +1,165 @@
+body{
+
+  margin:0;
+
+  padding:0;
+
+  font-family:Arial;
+
+  overflow-x:hidden;
+
+}
+
+/* DARK MODE */
+
+.dark{
+
+  background:#0f172a;
+
+  color:white;
+
+  min-height:100vh;
+
+}
+
+/* LIGHT MODE */
+
+.light{
+
+  background:white;
+
+  color:black;
+
+  min-height:100vh;
+
+}
+
+/* NAVBAR */
+
+.light .navbar{
+
+  background:#f1f5f9;
+
+}
+
+.dark .navbar{
+
+  background:#111827;
+
+}
+
+/* LINKS */
+
+.light .nav-links a{
+
+  color:black;
+
+}
+
+.dark .nav-links a{
+
+  color:white;
+
+}
+
+/* LOGO */
+
+.light .logo{
+
+  color:black;
+
+}
+
+.dark .logo{
+
+  color:white;
+
+}
+
+/* HERO */
+
+.light .hero{
+
+  background:white;
+
+}
+
+.dark .hero{
+
+  background:#0f172a;
+
+}
+
+/* HERO TEXT */
+
+.light .hero h1{
+
+  color:black;
+
+}
+
+.dark .hero h1{
+
+  color:white;
+
+}
+
+/* CARDS */
+
+.light .feature-card,
+.light .choose-box,
+.light .dashboard-card,
+.light .login-box{
+
+  background:#f8fafc;
+
+  color:black;
+
+}
+
+.dark .feature-card,
+.dark .choose-box,
+.dark .dashboard-card,
+.dark .login-box{
+
+  background:#1e293b;
+
+  color:white;
+
+}
+
+/* SIDEBAR */
+
+.light .sidebar{
+
+  background:#e2e8f0;
+
+  color:black;
+
+}
+
+.dark .sidebar{
+
+  background:#111827;
+
+  color:white;
+
+}
+
+/* FOOTER */
+
+.light .footer{
+
+  background:#e2e8f0;
+
+  color:black;
+
+}
+
+.dark .footer{
+
+  background:#020617;
+
+  color:white;
+
+}
